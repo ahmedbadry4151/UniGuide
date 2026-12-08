@@ -11,6 +11,12 @@ chat_history.db-shm
 
 # Secrets
 .env
+.env.example
+
+# API layer (kept local)
+api.py
+verify_api.py
+tests/test_api.py
 
 # OS / editors
 .DS_Store
