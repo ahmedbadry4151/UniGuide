@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#800020">
+  <meta name="description" content="UniGuide لجامعة جنوب الوادي الحكومية والأهلية — RAG">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("svu-theme");
+        var theme = saved === "light" || saved === "dark"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+      } catch (e) {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
+  <title>UniGuide · SVU &amp; SVNU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23800020'/%3E%3Ctext x='32' y='42' font-size='24' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3ESV%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="سجل المحادثات">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">SV</div>
+          <div class="brand-text">
+            <strong>UniGuide</strong>
+            <span>جنوب الوادي · SVU / SVNU</span>
+          </div>
+        </div>
+        <button id="new-chat-btn" class="new-chat-btn" type="button">
+          <span aria-hidden="true">＋</span> محادثة جديدة
+        </button>
+      </div>
+
+      <div class="history-head">
+        <span>المحادثات السابقة</span>
+        <button id="refresh-history-btn" class="icon-btn" type="button" title="تحديث السجل" aria-label="تحديث سجل المحادثات">⟳</button>
+      </div>
+
+      <nav class="history-list" id="history-list" aria-live="polite">
+        <p class="history-empty">لا توجد محادثات محفوظة بعد.</p>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="server-status" id="server-status" role="status" aria-live="polite">
+          <span class="status-dot" id="status-dot" aria-hidden="true"></span>
+          <span id="status-text">جارٍ الاتصال بالسيرفر…</span>
+        </div>
+        <button id="theme-toggle" class="ghost-btn" type="button">
+          <span id="theme-icon" aria-hidden="true">☾</span>
+          <span id="theme-label">الوضع الداكن</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebar-overlay" hidden></div>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+
+        <div class="chat-heading">
+          <h1 id="chat-title">محادثة جديدة</h1>
+          <p id="chat-subtitle">اسأل عن التقديم، الشروط، الأوراق، أو المصاريف</p>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="mode-switch" role="group" aria-label="وضع الإجابة">
+            <button type="button" class="mode-btn is-active" data-mode="ai" aria-pressed="true">
+              <span class="mode-icon" aria-hidden="true">✦</span> مع AI
+            </button>
+            <button type="button" class="mode-btn" data-mode="noai" aria-pressed="false">
+              <span class="mode-icon" aria-hidden="true">≡</span> بدون AI
+            </button>
+          </div>
+          <div class="model-picker" id="model-picker">
+            <button
+              type="button"
+              id="model-trigger"
+              class="model-trigger"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-controls="model-menu"
+              title="اختيار موديل الذكاء الاصطناعي"
+            >
+              <span class="model-dot" aria-hidden="true"></span>
+              <span class="model-label" id="model-label">الموديل الافتراضي</span>
+              <span class="model-caret" aria-hidden="true">▾</span>
+            </button>
+            <div class="model-menu" id="model-menu" role="listbox" aria-label="الموديلات المتاحة" hidden></div>
+          </div>
+          <button id="theme-toggle-mobile" class="icon-btn theme-mobile" type="button" aria-label="تبديل المظهر">☾</button>
+        </div>
+      </header>
+
+      <section class="messages" id="messages" aria-live="polite">
+        <div class="welcome" id="welcome">
+          <div class="welcome-mark" aria-hidden="true">SV</div>
+          <h2>أهلاً بك في UniGuide</h2>
+          <p>اسأل بالعربية أو الإنجليزية عن جامعة جنوب الوادي الحكومية (SVU) والأهلية (SVNU) ومسارات الدراسة في مصر.</p>
+          <div class="suggestions">
+            <button class="suggestion" type="button" data-question="ازاي اقدم في كلية الطب جامعة جنوب الوادي الأهلية كطالب وافد؟">طب الأهلية (وافد)</button>
+            <button class="suggestion" type="button" data-question="كيف يقدم الطالب المصري في كلية الهندسة جامعة جنوب الوادي الحكومية؟">هندسة الحكومية (مصري)</button>
+            <button class="suggestion" type="button" data-question="How do I apply to Faculty of Engineering (SVU) as a regular student?">SVU Engineering (EN)</button>
+            <button class="suggestion" type="button" data-question="ما هي مصاريف وخطوات التقديم في كلية الطب جامعة جنوب الوادي الحكومية للأجانب؟">طب الحكومية (أجانب)</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="composer-area">
+        <form class="composer" id="composer">
+          <textarea id="question" rows="1" maxlength="4000" placeholder="اكتب سؤالك هنا…" aria-label="سؤالك"></textarea>
+          <button id="send-btn" class="send-btn" type="submit" aria-label="إرسال السؤال" disabled>↑</button>
+        </form>
+        <p class="composer-note">
+          <span>Enter للإرسال · Shift+Enter لسطر جديد</span>
+          <span id="mode-hint">الوضع الحالي: مع AI</span>
+        </p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

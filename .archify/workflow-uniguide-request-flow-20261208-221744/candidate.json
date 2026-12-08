@@ -1,0 +1,320 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "مسار طلب UniGuide من الواجهة إلى الإجابة",
+    "output": ".archify/workflow-uniguide-request-flow-20261208-221744/uniguide-request-flow.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "ui",
+      "label": "الواجهة (UniGuide)"
+    },
+    {
+      "id": "api",
+      "label": "FastAPI"
+    },
+    {
+      "id": "rag",
+      "label": "RAG Pipeline"
+    },
+    {
+      "id": "data",
+      "label": "التخزين"
+    }
+  ],
+  "phases": [
+    {
+      "id": "intake",
+      "label": "استقبال السؤال",
+      "fromCol": 0,
+      "toCol": 1
+    },
+    {
+      "id": "cache",
+      "label": "فحص الكاش",
+      "fromCol": 2,
+      "toCol": 2,
+      "variant": "emphasis"
+    },
+    {
+      "id": "retrieve",
+      "label": "الاسترجاع الذكي",
+      "fromCol": 3,
+      "toCol": 3
+    },
+    {
+      "id": "generate",
+      "label": "التوليد أو القالب",
+      "fromCol": 4,
+      "toCol": 4
+    },
+    {
+      "id": "persist",
+      "label": "الحفظ والعرض",
+      "fromCol": 5,
+      "toCol": 5,
+      "variant": "dashed"
+    }
+  ],
+  "groups": [
+    {
+      "id": "cache_gate",
+      "label": "قبل استدعاء AI",
+      "lane": "rag",
+      "fromCol": 2,
+      "toCol": 2,
+      "variant": "emphasis"
+    },
+    {
+      "id": "history",
+      "label": "سجل دائم",
+      "lane": "data",
+      "fromCol": 5,
+      "toCol": 5
+    }
+  ],
+  "mainPath": [
+    "user",
+    "ui_request",
+    "api_ask",
+    "cache_check",
+    "retriever",
+    "ai_generate",
+    "save_turn",
+    "api_response",
+    "ui_render"
+  ],
+  "nodes": [
+    {
+      "id": "user",
+      "lane": "ui",
+      "col": 0,
+      "type": "external",
+      "label": "المستخدم",
+      "sublabel": "سؤال عربي أو إنجليزي",
+      "width": 132
+    },
+    {
+      "id": "ui_request",
+      "lane": "ui",
+      "col": 1,
+      "type": "frontend",
+      "label": "إرسال السؤال",
+      "sublabel": "POST /ask + use_ai/model",
+      "width": 154
+    },
+    {
+      "id": "ui_render",
+      "lane": "ui",
+      "col": 5,
+      "type": "frontend",
+      "label": "عرض الرد",
+      "sublabel": "Markdown + المصادر + شارة الكاش",
+      "width": 158
+    },
+    {
+      "id": "api_ask",
+      "lane": "api",
+      "col": 1,
+      "type": "backend",
+      "label": "POST /ask",
+      "sublabel": "تحقق من الطلب والمحادثة",
+      "width": 154
+    },
+    {
+      "id": "api_response",
+      "lane": "api",
+      "col": 5,
+      "type": "backend",
+      "label": "JSON Response",
+      "sublabel": "answer + sources + cached",
+      "width": 158
+    },
+    {
+      "id": "cache_check",
+      "lane": "rag",
+      "col": 2,
+      "type": "backend",
+      "label": "فحص الـ Cache",
+      "sublabel": "hit: رد فوري · miss: استرجاع",
+      "width": 158
+    },
+    {
+      "id": "retriever",
+      "lane": "rag",
+      "col": 3,
+      "type": "backend",
+      "label": "المسترجِع الذكي",
+      "sublabel": "نية + فلترة + تنويع + fallback",
+      "width": 166
+    },
+    {
+      "id": "ai_generate",
+      "lane": "rag",
+      "col": 4,
+      "type": "backend",
+      "label": "توليد أو قالب",
+      "sublabel": "Gemini أو Markdown بدون AI",
+      "width": 154
+    },
+    {
+      "id": "save_turn",
+      "lane": "data",
+      "col": 4,
+      "type": "backend",
+      "label": "حفظ الدور",
+      "sublabel": "user + assistant",
+      "width": 136
+    },
+    {
+      "id": "sqlite_cache",
+      "lane": "data",
+      "col": 2,
+      "type": "database",
+      "label": "query_cache",
+      "sublabel": "SQLite: مقاطع + ردود",
+      "width": 146
+    },
+    {
+      "id": "chroma",
+      "lane": "data",
+      "col": 3,
+      "type": "database",
+      "label": "ChromaDB",
+      "sublabel": "198 مقطعاً مفهرساً",
+      "width": 146
+    },
+    {
+      "id": "sqlite_history",
+      "lane": "data",
+      "col": 5,
+      "type": "database",
+      "label": "conversations / messages",
+      "sublabel": "سجل المحادثات الدائم",
+      "width": 168
+    },
+    {
+      "id": "gemini",
+      "lane": "rag",
+      "col": 5,
+      "type": "cloud",
+      "label": "Gemini 3.1 Flash-Lite",
+      "sublabel": "Google AI Studio",
+      "width": 154
+    }
+  ],
+  "edges": [
+    {
+      "id": "user-ui",
+      "from": "user",
+      "to": "ui_request",
+      "label": "سؤال",
+      "variant": "emphasis"
+    },
+    {
+      "id": "ui-api",
+      "from": "ui_request",
+      "to": "api_ask",
+      "label": "HTTP"
+    },
+    {
+      "id": "api-cache",
+      "from": "api_ask",
+      "to": "cache_check",
+      "label": "ask"
+    },
+    {
+      "id": "cache-lookup",
+      "from": "cache_check",
+      "to": "sqlite_cache",
+      "label": "lookup",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "cache-miss",
+      "from": "cache_check",
+      "to": "retriever",
+      "label": "miss",
+      "variant": "emphasis"
+    },
+    {
+      "id": "retriever-chroma",
+      "from": "retriever",
+      "to": "chroma",
+      "label": "query",
+      "variant": "dashed"
+    },
+    {
+      "id": "retriever-ai",
+      "from": "retriever",
+      "to": "ai_generate",
+      "label": "context"
+    },
+    {
+      "id": "ai-gemini",
+      "from": "ai_generate",
+      "to": "gemini",
+      "label": "generateContent",
+      "variant": "emphasis"
+    },
+    {
+      "id": "ai-save",
+      "from": "ai_generate",
+      "to": "save_turn",
+      "label": "answer"
+    },
+    {
+      "id": "save-history",
+      "from": "save_turn",
+      "to": "sqlite_history",
+      "label": "INSERT",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "save-response",
+      "from": "save_turn",
+      "to": "api_response"
+    },
+    {
+      "id": "api-ui",
+      "from": "api_response",
+      "to": "ui_render",
+      "label": "JSON"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "مسار السؤال",
+      "items": [
+        "الواجهة ترسل السؤال مع use_ai وmodel وconversation_id",
+        "الـ Pipeline يطبّع السؤال ويبني مفتاح الكاش من السؤال + الفلاتر",
+        "عند غياب الكاش يسترجع ChromaDB ثم يولّد عبر Gemini أو ينسّق قالباً"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "قبل استهلاك الـ Tokens",
+      "items": [
+        "الكاش يُفحص قبل أي استدعاء لـ Gemini",
+        "نفس السؤال + نفس الفلاتر + نفس الموديل = رد فوري",
+        "السجل والكاش محفوظان في SQLite ويبقيان بعد إعادة التشغيل"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "ذكاء الاسترجاع",
+      "items": [
+        "تحليل النية: كلية + حكومي/أهلي + وافد/مصري",
+        "تنويع النتائج للكلية الواحدة لعرض المجموعات المتاحة",
+        "عند غياب فئة مطلوبة: تحذير + عرض نتائج الكلية المتاحة"
+      ]
+    }
+  ]
+}

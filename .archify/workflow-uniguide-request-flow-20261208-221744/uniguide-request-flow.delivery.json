@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "a88dd214-cfd5-4e3a-bcf7-9862a6847351",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "C:\\Users\\ahmed\\OneDrive\\Desktop\\pro\\svu_rag\\.archify\\workflow-uniguide-request-flow-20261208-221744\\candidate.json",
+  "output": "C:\\Users\\ahmed\\OneDrive\\Desktop\\pro\\svu_rag\\.archify\\workflow-uniguide-request-flow-20261208-221744\\uniguide-request-flow.html",
+  "specification": {
+    "sha256": "2e6a188db7de4cd24052eb1872b0f0300b36d583ef92027c06e8694f5673ddba",
+    "bytes": 7685
+  },
+  "artifact": {
+    "sha256": "cbcb713e9d0e6f4d083a215e2560a50d1585dbeac964be642b137e86b6545927",
+    "bytes": 771221
+  }
+}

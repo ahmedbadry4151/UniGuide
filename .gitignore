@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local runtime data (chat history + query cache)
+chat_history.db
+chat_history.db-wal
+chat_history.db-shm
+
+# Secrets
+.env
+
+# OS / editors
+.DS_Store
+Thumbs.db

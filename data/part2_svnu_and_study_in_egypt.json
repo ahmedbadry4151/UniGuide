@@ -1,0 +1,114 @@
+[
+  {
+    "college": "Faculty of Medicine and Surgery (SVNU)",
+    "application_method": "Register online through the approved Electronic Coordination Portal for National Universities, pass the medical examination and any required tests or interviews, and pay the prescribed tuition fees.",
+    "application_requirements": "Admission follows Supreme Council of National Universities rules: General Secondary Education Certificate (Science - Biology track) or an equivalent Arab or foreign certificate; meeting the annually announced minimum admission score; and passing the medical examination and any university-mandated tests or interviews.",
+    "university_type": "National",
+    "student_type": "International",
+    "question": "How do I apply to the Faculty of Medicine and Surgery (SVNU) as an international student?"
+  },
+  {
+    "college": "Faculty of Physical Therapy (SVNU)",
+    "application_method": "Apply according to the Supreme Council of National Universities and Ministry of Higher Education international student admission procedures.",
+    "application_requirements": "General Secondary Education Certificate (Science - Biology track) or equivalent; admission of international students follows Ministry of Higher Education rules via the General Administration for Admission and Grants of International Students. Transfers from equivalent physical therapy programs are permitted per Supreme Council of Universities rules and annual capacity, excluding students who completed four credit-hour semesters and exhausted failing attempts.",
+    "university_type": "National",
+    "student_type": "International",
+    "question": "How do I apply to the Faculty of Physical Therapy (SVNU) as an international student?"
+  },
+  {
+    "college": "Faculty of Pharmacy (SVNU)",
+    "application_method": "Application procedure not explicitly detailed on the source page; follow Supreme Council of Universities and Ministry of Higher Education international student guidelines.",
+    "application_requirements": "Applicants must meet all requirements set by the Supreme Council of Universities; international students are admitted per Ministry of Higher Education regulations. Transfers from equivalent pharmacy programs in Egyptian or foreign universities are permitted if admission requirements are met, with prior coursework credited per Faculty Council rules.",
+    "university_type": "National",
+    "student_type": "International",
+    "question": "How do I apply to the Faculty of Pharmacy (SVNU) as an international student?"
+  },
+  {
+    "college": "Faculty of Oral and Dental Medicine and Surgery (SVNU)",
+    "application_method": "Submit all required documents announced by the Education and Student Affairs Department and complete the designated enrollment forms after nomination via the Coordination Office or International Students Administration.",
+    "application_requirements": "General Secondary Education Certificate (Science track) or equivalent for Egyptian and international students nominated via the Coordination Office, International Students Administration, or approved transfers within faculty capacity; English proficiency certificate from an entity approved by the Faculty Council; full-time regular study only (no external enrollment); applicants permanently dismissed from another public or private university are ineligible.",
+    "university_type": "National",
+    "student_type": "International",
+    "question": "How do I apply to the Faculty of Oral and Dental Medicine and Surgery (SVNU) as an international student?"
+  },
+  {
+    "college": "Faculty of Computers and Artificial Intelligence (SVNU)",
+    "application_method": "Register online through the approved Electronic Coordination Portal for National Universities, complete the medical examination and any required tests or interviews, and pay the annually announced tuition fees.",
+    "application_requirements": "General Secondary Education Certificate (Science - Biology or Mathematics track), equivalent Arab or foreign certificate, Al-Azhar Secondary Certificate, or WE Applied Technology Schools certificate; meeting the annually announced minimum admission score; passing the medical examination and any required tests or interviews.",
+    "university_type": "National",
+    "student_type": "International",
+    "question": "How do I apply to the Faculty of Computers and Artificial Intelligence (SVNU) as an international student?"
+  },
+  {
+    "college": "Faculty of Engineering (SVNU)",
+    "application_method": "Register online through the approved Electronic Coordination Portal for National Universities, submit required data and original documents within deadlines, pass the medical examination and interviews, pay tuition fees, and complete final verification and registration.",
+    "application_requirements": "General Secondary Education Certificate (Science - Mathematics track), equivalent Arab or foreign certificate, or eligible technical/industrial institute diplomas per approved rules; meeting the annually announced minimum admission score; passing the medical examination and any personal interviews.",
+    "university_type": "National",
+    "student_type": "International",
+    "question": "How do I apply to the Faculty of Engineering (SVNU) as an international student?"
+  },
+  {
+    "college": "Faculty of Al-Alsun - English Language and Translation (SVNU)",
+    "application_method": "Register online through the approved Electronic Coordination Portal for National Universities, pass the medical examination, and pay the annually announced tuition fees.",
+    "application_requirements": "General Secondary Education Certificate, Al-Azhar Secondary Certificate, or an equivalent Arab or foreign certificate; meeting the annually announced minimum admission score; and passing the medical examination.",
+    "university_type": "National",
+    "student_type": "International",
+    "question": "How do I apply to the Faculty of Al-Alsun - English Language and Translation (SVNU) as an international student?"
+  },
+  {
+    "college": "Faculty of Al-Alsun - French Language and Translation (SVNU)",
+    "application_method": "Register online through the approved Electronic Coordination Portal for National Universities, pass the medical examination, and pay the annually announced tuition fees.",
+    "application_requirements": "General Secondary Education Certificate, Al-Azhar Secondary Certificate, or an equivalent Arab or foreign certificate; fulfilling Supreme Council of Universities and Faculty of Al-Alsun criteria; meeting the annually announced minimum admission score; and passing the medical examination.",
+    "university_type": "National",
+    "student_type": "International",
+    "question": "How do I apply to the Faculty of Al-Alsun - French Language and Translation (SVNU) as an international student?"
+  },
+  {
+    "college": "Faculty of Administrative and Financial Sciences (SVNU)",
+    "application_method": "Submit required admission documents directly as announced by the program administration (detailed online steps not listed on the source page).",
+    "application_requirements": "General Secondary Education Certificate (or equivalent) or Al-Azhar Secondary Certificate; graduates of commercial technical schools and institutes per Council of National Universities rules and capacity; meeting internal program criteria for the Arabic and English tracks; passing the medical examination; international and transfer students admitted per Council of National Universities rules.",
+    "university_type": "National",
+    "student_type": "International",
+    "question": "How do I apply to the Faculty of Administrative and Financial Sciences (SVNU) as an international student?"
+  },
+  {
+    "college": "Faculty of Nursing (SVNU)",
+    "application_method": "Application procedure not explicitly detailed on the source page; follow National University coordination and admission announcements.",
+    "application_requirements": "Four-level (eight-semester) Bachelor of Nursing Sciences program; specific admission criteria were not detailed on the source page beyond standard National University requirements.",
+    "university_type": "National",
+    "student_type": "International",
+    "question": "How do I apply to the Faculty of Nursing (SVNU) as an international student?"
+  },
+  {
+    "college": "Study in Egypt - Undergraduate (Bachelor's) Track",
+    "application_method": "Apply online via the Study in Egypt portal (https://admission.study-in-egypt.gov.eg), upload copies of required documents (secondary certificate, valid passport or refugee card, personal photo, aptitude test result if applicable), select up to 10 faculty preferences, pay service fees via bank deposit (IBAN: EG050002014901490120000000528, SWIFT: BMISEGCX140, Account: 1490120000000528 - International Students Care Fund) within 14 days of preliminary nomination, and submit original authenticated documents (secondary certificate, passport/refugee card copy, birth certificate copy, 7 personal photos, aptitude test result if applicable, payment receipts) to the university (or Central Administration for International Students' Affairs for private/technical institutes).",
+    "application_requirements": "Must be a non-Egyptian national holding a secondary school certificate or equivalent, applying exclusively via the Study in Egypt portal using the exact name on their passport or refugee card, meeting minimum score thresholds (e.g., 50%–70% depending on faculty/university sector), and paying applicable service fees (e.g., $170 application fee, $170 coordination fee, $1,500 first-time registration fee, plus annual club subscription and other applicable fees). Falsified documents result in nomination cancellation without refund.",
+    "university_type": "Public / National",
+    "student_type": "International",
+    "question": "How do I apply to the Study in Egypt Undergraduate (Bachelor's) Track as an international student?"
+  },
+  {
+    "college": "Study in Egypt - Postgraduate Studies Track",
+    "application_method": "Apply online via the Study in Egypt portal (https://admission.study-in-egypt.gov.eg), upload required documents (degree certificate, valid passport or refugee card, academic transcript, Supreme Council of Universities equivalency certificate or electronic equivalency request report from https://equ.scu.eg, Master's/Diploma certificate for PhD/Master's applicants, payment receipts), select 1 to 3 preferences, respond to any missing-document requests within 5 days, pay service fees electronically via the portal or by bank deposit, and submit original authenticated documents (including internship certificate for medical specialties and embassy sponsorship letter if funded) to the university upon preliminary nomination.",
+    "application_requirements": "Must be a non-Egyptian national applying as a new postgraduate student (students previously accepted more than two years ago may reapply). No university may admit an international student without preliminary nomination on the Study in Egypt portal. Foreign degrees must be authenticated by the issuing country's Foreign Ministry and Egyptian Embassy/Cultural Office (or the student's embassy in Egypt and the Egyptian Ministry of Foreign Affairs) and equated by the Supreme Council of Universities. Applicable fees include $170 application fee, $170 coordination fee, $150 annual club fee, and $1,500 first-time registration fee.",
+    "university_type": "Public / National",
+    "student_type": "International",
+    "question": "How do I apply to the Study in Egypt Postgraduate Studies Track as an international student?"
+  },
+  {
+    "college": "Study in Egypt - Transfer from Abroad Track",
+    "application_method": "Apply online via the Study in Egypt portal when transfer applications open, upload academic transcripts/grades, course syllabi/scientific content, original secondary certificate, and passport copy, pay both the application service fee and the transfer-from-abroad fee ($1,000), and undergo academic credit-equivalency review (or a placement exam if transferring from Sudan, Ukraine, or Russia without full academic documents).",
+    "application_requirements": "Must be a non-Egyptian student transferring from a university outside Egypt. Transferring students are required to pay 100% of tuition fees with no nationality-based exemptions. Students coming from Sudan, Ukraine, or Russia without academic documentation must pass a level-assessment exam after registration, file acceptance, and fee payment.",
+    "university_type": "Public / National",
+    "student_type": "International",
+    "question": "How do I apply to the Study in Egypt Transfer from Abroad Track as an international student?"
+  },
+  {
+    "college": "Study in Egypt - Scholarships Track",
+    "application_method": "Embassies submit official lists of nominated scholarship candidates (primary and reserve) by the announced deadline, and scholarship students register through the official Scholarships Portal according to Ministry of Higher Education regulations.",
+    "application_requirements": "Applicants must meet all academic eligibility conditions for the nominated study stage and pass security clearance (enrollment may be provisional pending clearance). Students who apply privately via Study in Egypt cannot switch to a scholarship after completing procedures except in approved exceptional cases. Scholarship students are admitted to regular tracks only (special paid programs require full international tuition), cannot convert postgraduate scholarships to undergraduate ones, lose the scholarship if unused in the nomination year, and bear tuition fees for repeated/failed years.",
+    "university_type": "Public / National",
+    "student_type": "International",
+    "question": "How do I apply to the Study in Egypt Scholarships Track as an international student?"
+  }
+]

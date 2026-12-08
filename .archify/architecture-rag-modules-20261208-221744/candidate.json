@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "حزمة rag: الوحدات ومسار البيانات",
+    "output": ".archify/architecture-rag-modules-20261208-221744/rag-modules.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    { "id": "data_dir", "type": "external", "label": "data/*.json", "sublabel": "مصادر الجامعة", "pos": [40, 60], "size": [140, 62] },
+    { "id": "loader", "type": "backend", "label": "stage1_loader.py", "sublabel": "تحميل JSON", "pos": [220, 60], "size": [150, 62] },
+    { "id": "chunker", "type": "backend", "label": "stage2_chunker.py", "sublabel": "تقسيم + metadata", "pos": [400, 60], "size": [150, 62] },
+    { "id": "embedder", "type": "backend", "label": "stage3_embedder.py", "sublabel": "تضمين / وضع بدون موديل", "pos": [580, 60], "size": [150, 62] },
+    { "id": "indexer", "type": "backend", "label": "stage4_indexer.py", "sublabel": "بناء الفهرس", "pos": [760, 60], "size": [150, 62] },
+    { "id": "chroma", "type": "database", "label": "ChromaDB", "sublabel": "chroma_db/", "pos": [940, 180], "size": [140, 62] },
+
+    { "id": "config", "type": "backend", "label": "config.py", "sublabel": "Settings + .env", "pos": [40, 180], "size": [140, 62] },
+    { "id": "api", "type": "backend", "label": "api.py", "sublabel": "FastAPI endpoints", "pos": [40, 320], "size": [140, 62] },
+    { "id": "pipeline", "type": "backend", "label": "pipeline.py", "sublabel": "تنسيق المراحل 1-6", "pos": [220, 320], "size": [150, 62] },
+    { "id": "retriever", "type": "backend", "label": "stage5_retriever.py", "sublabel": "نية + فلترة + تنويع", "pos": [580, 320], "size": [150, 62] },
+    { "id": "generator", "type": "backend", "label": "stage6_generator.py", "sublabel": "Gemini prompt", "pos": [760, 320], "size": [150, 62] },
+    { "id": "gemini", "type": "cloud", "label": "Gemini 3.1 Flash-Lite", "sublabel": "Google AI Studio", "pos": [1015, 320], "size": [150, 62] },
+
+    { "id": "store", "type": "database", "label": "store.py", "sublabel": "SQLite: cache + history", "pos": [220, 540], "size": [150, 62] },
+    { "id": "formatter", "type": "backend", "label": "formatter.py", "sublabel": "قالب Markdown بدون AI", "pos": [580, 540], "size": [150, 62] }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "مسار البناء والفهرسة", "wraps": ["loader", "chunker", "embedder", "indexer"], "pad": 18 },
+    { "kind": "region", "label": "مسار الاستعلام", "wraps": ["pipeline", "retriever", "generator", "store", "formatter"], "pad": 18 }
+  ],
+  "connections": [
+    { "id": "data-load", "from": "data_dir", "to": "loader", "label": "read", "variant": "emphasis" },
+    { "id": "load-chunk", "from": "loader", "to": "chunker" },
+    { "id": "chunk-embed", "from": "chunker", "to": "embedder" },
+    { "id": "embed-index", "from": "embedder", "to": "indexer" },
+    { "id": "index-chroma", "from": "indexer", "to": "chroma", "label": "upsert" },
+
+    { "id": "api-pipeline", "from": "api", "to": "pipeline", "label": "ask / retrieve", "variant": "emphasis" },
+    { "id": "config-pipeline", "from": "config", "to": "pipeline", "label": "get_settings()", "variant": "dashed" },
+    { "id": "pipeline-build", "from": "pipeline", "to": "loader", "label": "build_index" },
+    { "id": "pipeline-retrieve", "from": "pipeline", "to": "retriever", "label": "retrieve" },
+    { "id": "pipeline-store", "from": "pipeline", "to": "store", "label": "cache + history", "variant": "dashed" },
+    { "id": "pipeline-format", "from": "pipeline", "to": "formatter", "label": "use_ai=false", "variant": "dashed" },
+
+    { "id": "retriever-chroma", "from": "retriever", "to": "chroma", "label": "query", "variant": "dashed" },
+    { "id": "retriever-generator", "from": "retriever", "to": "generator", "label": "context" },
+    { "id": "generator-gemini", "from": "generator", "to": "gemini", "label": "generateContent", "variant": "emphasis" }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "دورة البناء والفهرسة",
+      "items": [
+        "data/*.json تُقرأ عبر stage1_loader",
+        "stage2_chunker يقسم النص ويحفظ metadata الكلية والجامعة والطالب",
+        "stage3_embedder ثم stage4_indexer يحفظان الفهرس في ChromaDB"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "دورة السؤال",
+      "items": [
+        "api.py يستقبل الطلب ويمرره إلى pipeline.py",
+        "stage5_retriever يحلل النية ويطبق الفلاتر والتنويع",
+        "stage6_generator يستدعي Gemini، أو formatter.py يبني قالباً بدون AI",
+        "store.py يحفظ سجل المحادثة والكاش"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "ملاحظات على الحزمة",
+      "items": [
+        "config.py يغذي المراحل عبر get_settings()",
+        "__init__.py يصدّر SVURagPipeline للاستخدام الخارجي",
+        "store.py هو المصدر الدائم للكاش وسجل المحادثات"
+      ]
+    }
+  ]
+}

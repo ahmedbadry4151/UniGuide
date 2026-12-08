@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "07dee2c9-ada7-4489-ae78-a05de5c75c3a",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\ahmed\\OneDrive\\Desktop\\pro\\svu_rag\\.archify\\architecture-rag-modules-20261208-221744\\candidate.json",
+  "output": "C:\\Users\\ahmed\\OneDrive\\Desktop\\pro\\svu_rag\\.archify\\architecture-rag-modules-20261208-221744\\rag-modules.html",
+  "specification": {
+    "sha256": "19de1f67eddd5d24b6d626c1be57ac32693bf07be50dc31ea0a9d02b0549a731",
+    "bytes": 5284
+  },
+  "artifact": {
+    "sha256": "f67b84e6dd2bc79f427b8964609034a74ecc1cbeefc3f2cf4e17fd16d7e060a1",
+    "bytes": 772964
+  }
+}

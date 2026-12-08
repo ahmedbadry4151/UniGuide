@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "workflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\ahmed\\OneDrive\\Desktop\\pro\\svu_rag\\.archify\\workflow-uniguide-request-flow-20261208-221744\\candidate.json",
+    "sha256": "2e6a188db7de4cd24052eb1872b0f0300b36d583ef92027c06e8694f5673ddba",
+    "bytes": 7685
+  },
+  "artifact": {
+    "path": "C:\\Users\\ahmed\\OneDrive\\Desktop\\pro\\svu_rag\\.archify\\workflow-uniguide-request-flow-20261208-221744\\uniguide-request-flow.html",
+    "sha256": "cbcb713e9d0e6f4d083a215e2560a50d1585dbeac964be642b137e86b6545927",
+    "bytes": 771221
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\ahmed\\OneDrive\\Desktop\\pro\\svu_rag\\.archify\\workflow-uniguide-request-flow-20261208-221744\\uniguide-request-flow.finalize.json",
+    "summaryReceipt": "C:\\Users\\ahmed\\OneDrive\\Desktop\\pro\\svu_rag\\.archify\\workflow-uniguide-request-flow-20261208-221744\\uniguide-request-flow.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\ahmed\\OneDrive\\Desktop\\pro\\svu_rag\\.archify\\workflow-uniguide-request-flow-20261208-221744\\uniguide-request-flow.browser-check.json"
+  },
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.0.1",
+    "availableVersion": "3.3.5",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.5",
+    "severity": "normal",
+    "checkedAt": "2026-12-08T20:20:52.602Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.0.1 → 3.3.5. A previous check at 2026-12-08T20:20:52.602Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.5. The installed Skill has not changed; ask to snooze or ignore this reminder.",
+    "eventKey": "archify@sha256:9bd02384334090925b39bd08475b08853969c123bd8d120e85eefcc11c903277"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 7966,
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "routesOverSuggestedBends": 2
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [],
+      "detours": [
+        {
+          "relationship": {
+            "id": "save-history",
+            "from": "save_turn",
+            "to": "sqlite_history",
+            "label": "INSERT",
+            "collectionIndex": 8,
+            "artifactIndex": 9
+          },
+          "bends": 4,
+          "stretch": 1.216
+        },
+        {
+          "relationship": {
+            "id": "save-response",
+            "from": "save_turn",
+            "to": "api_response",
+            "label": "",
+            "collectionIndex": 9,
+            "artifactIndex": 10
+          },
+          "bends": 3,
+          "stretch": 1.141
+        }
+      ],
+      "truncated": false
+    },
+    "hints": [
+      "save_turn → sqlite_history needs 4 bends: move node save_turn or sqlite_history so they share a row or column with matching centers, or sit diagonally with a clear corner.",
+      "save_turn → api_response needs 3 bends: move node save_turn or api_response so they share a row or column with matching centers, or sit diagonally with a clear corner."
+    ],
+    "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+  }
+}

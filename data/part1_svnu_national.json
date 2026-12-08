@@ -1,0 +1,82 @@
+[
+  {
+    "college": "Faculty of Medicine and Surgery (SVNU)",
+    "application_method": "Apply online through the approved Electronic Coordination Portal for National Universities.",
+    "application_requirements": "General Secondary Education Certificate (Science - Biology track) or an equivalent Arab or foreign certificate; meeting the annually announced minimum admission score; passing a medical examination; and passing any required tests or interviews.",
+    "university_type": "National",
+    "student_type": "International",
+    "question": "How do I apply to the Faculty of Medicine and Surgery (SVNU) as an international student?"
+  },
+  {
+    "college": "Faculty of Physical Therapy (SVNU)",
+    "application_method": "Apply through South Valley National University and attend a personal interview approved by the Faculty Council prior to the start of classes.",
+    "application_requirements": "Admission of international students follows the regulations set by the Ministry of Higher Education through the General Administration for Admission and Grants of International Students.",
+    "university_type": "National",
+    "student_type": "International",
+    "question": "How do I apply to the Faculty of Physical Therapy (SVNU) as an international student?"
+  },
+  {
+    "college": "Faculty of Pharmacy (SVNU)",
+    "application_method": "Not explicitly specified on the source page; follow the Ministry of Higher Education international student admission procedures.",
+    "application_requirements": "Admission of international students follows the regulations set by the Ministry of Higher Education.",
+    "university_type": "National",
+    "student_type": "International",
+    "question": "How do I apply to the Faculty of Pharmacy (SVNU) as an international student?"
+  },
+  {
+    "college": "Faculty of Oral and Dental Medicine and Surgery (SVNU)",
+    "application_method": "Submit the required documents announced by the Education and Student Affairs Department and complete the designated application forms.",
+    "application_requirements": "General Secondary Education Certificate (Science track) or equivalent, nominated through the Coordination Office or International Students Administration; English language proficiency certificate from an entity approved by the Faculty Council; passing a medical examination; applicants permanently dismissed from another university are not accepted.",
+    "university_type": "National",
+    "student_type": "International",
+    "question": "How do I apply to the Faculty of Oral and Dental Medicine and Surgery (SVNU) as an international student?"
+  },
+  {
+    "college": "Faculty of Computers and Artificial Intelligence (SVNU)",
+    "application_method": "Apply online through the approved Electronic Coordination Portal for National Universities.",
+    "application_requirements": "General Secondary Education Certificate (Science - Biology or Mathematics track), equivalent Arab or foreign certificates, or American Diploma; meeting the minimum admission score; passing a medical examination; and passing any required tests or interviews.",
+    "university_type": "National",
+    "student_type": "International",
+    "question": "How do I apply to the Faculty of Computers and Artificial Intelligence (SVNU) as an international student?"
+  },
+  {
+    "college": "Faculty of Engineering (SVNU)",
+    "application_method": "Apply online through the Electronic Coordination Portal and complete all required data and documents within the announced deadlines.",
+    "application_requirements": "General Secondary Education Certificate (Science - Mathematics track) or an equivalent Arab or foreign certificate; meeting the minimum admission score; passing a medical examination; and passing any required tests or interviews.",
+    "university_type": "National",
+    "student_type": "International",
+    "question": "How do I apply to the Faculty of Engineering (SVNU) as an international student?"
+  },
+  {
+    "college": "Faculty of Al-Alsun - English Language and Translation (SVNU)",
+    "application_method": "Apply online through the approved Electronic Coordination Portal for National Universities.",
+    "application_requirements": "General Secondary Education Certificate, Al-Azhar Secondary Certificate, or an equivalent Arab or foreign certificate; meeting the minimum admission score; and passing a medical examination.",
+    "university_type": "National",
+    "student_type": "International",
+    "question": "How do I apply to the Faculty of Al-Alsun - English Language and Translation (SVNU) as an international student?"
+  },
+  {
+    "college": "Faculty of Al-Alsun - French Language and Translation (SVNU)",
+    "application_method": "Apply online through the approved Electronic Coordination Portal for National Universities.",
+    "application_requirements": "General Secondary Education Certificate, Al-Azhar Secondary Certificate, or an equivalent Arab or foreign certificate; meeting the minimum admission score; and passing a medical examination.",
+    "university_type": "National",
+    "student_type": "International",
+    "question": "How do I apply to the Faculty of Al-Alsun - French Language and Translation (SVNU) as an international student?"
+  },
+  {
+    "college": "Faculty of Administrative and Financial Sciences (SVNU)",
+    "application_method": "Submit admission documents directly to the program's Student Affairs Office. Holders of previous-year certificates who have not previously applied through the Coordination Office submit their documents directly to the program's Student Affairs Office.",
+    "application_requirements": "International students are accepted under the same general admission conditions as Egyptian students according to the Council of National Universities regulations; passing a medical examination; and meeting the program administration's criteria for the Arabic and English study tracks.",
+    "university_type": "National",
+    "student_type": "International",
+    "question": "How do I apply to the Faculty of Administrative and Financial Sciences (SVNU) as an international student?"
+  },
+  {
+    "college": "Faculty of Nursing (SVNU)",
+    "application_method": "Apply through the Coordination Office. Holders of previous-year certificates who have not previously applied through the Coordination Office submit their documents directly to the program's Student Affairs Office.",
+    "application_requirements": "International students are accepted under the same general conditions as Egyptian students per Supreme Council of Universities rules: General Secondary Education Certificate (Science - Biology track) or equivalent, full-time study commitment, proficiency in a foreign language (English), passing a medical examination, physical and mental fitness, and height-to-weight proportionality.",
+    "university_type": "National",
+    "student_type": "International",
+    "question": "How do I apply to the Faculty of Nursing (SVNU) as an international student?"
+  }
+]
