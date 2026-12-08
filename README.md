@@ -1,4 +1,4 @@
-# نظام RAG لإرشاد القبول في جامعة جنوب الوادي (الحكومية والأهلية)
+# UniGuide
 # SVU & SVNU Bilingual Admissions RAG System
 
 نظام RAG متكامل (6 مراحل مطابقة للمخطط):
@@ -134,4 +134,3 @@ $env:RUN_UI_TESTS=1; pytest tests/test_ui_browser.py
 # Bash
 RUN_UI_TESTS=1 pytest tests/test_ui_browser.py
 ```
-# UniGuide
